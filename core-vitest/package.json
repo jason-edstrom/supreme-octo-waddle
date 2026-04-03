@@ -11,7 +11,7 @@
     "@jason-edstrom/core": "^0.1.0"
   },
   "devDependencies": {
-    "typescript": "^5.4.0",
+    "typescript": "^6.0.2",
     "vitest": "^4.0.0"
   }
 }
