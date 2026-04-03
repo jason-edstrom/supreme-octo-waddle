@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { useMaqs } from '@jason-edstrom/core/adapters/vitest';
+import { useMaqs } from '@jason-edstrom/core';
 import { BaseTestObject, createConsoleLogger } from '@jason-edstrom/core';
 
 describe('Example Suite', () => {

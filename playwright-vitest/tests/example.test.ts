@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { useMaqsPlaywright } from '@jason-edstrom/playwright/adapters/vitest';
+import { useMaqsPlaywright } from '@jason-edstrom/playwright';
 
 describe('Automation Page', () => {
   // useMaqsPlaywright() reads maqs.config.json → Playwright.BaseUrl, so
