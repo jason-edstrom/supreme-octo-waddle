@@ -1,0 +1,50 @@
+name: Test Templates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '0 8 * * 1'  # weekly on Monday — catches upstream releases between Dependabot PRs
+  workflow_dispatch:
+
+jobs:
+  core-vitest:
+    name: core-vitest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: '@jason-edstrom'
+          cache: npm
+          cache-dependency-path: core-vitest/package-lock.json
+      - run: npm ci
+        working-directory: core-vitest
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npm test
+        working-directory: core-vitest
+
+  playwright-vitest:
+    name: playwright-vitest
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          registry-url: https://npm.pkg.github.com
+          scope: '@jason-edstrom'
+          cache: npm
+          cache-dependency-path: playwright-vitest/package-lock.json
+      - run: npm ci
+        working-directory: playwright-vitest
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - run: npx playwright install chromium --with-deps
+        working-directory: playwright-vitest
+      - run: npm test
+        working-directory: playwright-vitest
